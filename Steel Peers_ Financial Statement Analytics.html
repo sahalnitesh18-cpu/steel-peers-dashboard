@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Steel Peers: Financial Statement Analytics</title>
+<meta name="claude:search" content="Interactive four-page dashboard comparing Tata Steel, JSW Steel and Jindal Steel over FY2021-22 to FY2025-26. It shows revenue, ratio trends, peer comparison charts and an audit red-flag matrix. Looks like a Power BI financial statement analytics report with analytical-procedure screening flags.">
+<style>
+:root{--bg:#E6F1FB;--card:#fff;--tx:#14304D;--mut:#4F6E8C;--bd:#BFD7EE;--ac:#1F6FB5;--g:#CDEFD8;--a:#FFE7A8;--r:#F6BDB6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+
+
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:21px;margin:0}h2{font-size:17px;margin:18px 0 6px}h3{font-size:14px;margin:0 0 6px}
+.sub{color:var(--mut);font-size:13px;margin:2px 0 12px}
+.tabs,.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+button,select{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);cursor:pointer}
+button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.k{font-size:26px;font-weight:700}.l{font-size:12px;color:var(--mut)}
+.cv{position:relative;height:240px}
+.ins{border-left:3px solid var(--ac);padding:6px 10px;margin:12px 0;font-size:14px}
+.note{font-size:12px;color:var(--mut);margin:8px 0}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid var(--bd);padding:6px 8px;text-align:center;white-space:nowrap}
+th{background:#D3E6F8}td:first-child,th:first-child{text-align:left}
+.c0{background:var(--g)}.c1{background:var(--a)}.c2{background:var(--a)}.c3{background:var(--r)}.fl{background:var(--r);color:#8E1B10;font-weight:600}
+.pg{display:none}.pg.on{display:block}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Steel Peers: Financial Statement Analytics</h1>
+<div class="sub">Tata Steel · JSW Steel · Jindal Steel | FY2021-22 to FY2025-26 | Consolidated, ₹ crore</div>
+<div class="tabs" id="tabs"></div>
+<div class="ctl">
+<span id="cFY"><label class="l">Financial year </label><select id="fy"></select></span>
+<span id="cCo"></span>
+</div>
+
+<div class="pg" id="p0">
+<div class="grid"><div class="card"><div class="l" id="l0">Revenue</div><div class="k" id="k0"></div></div>
+<div class="card"><div class="l" id="l1">PAT</div><div class="k" id="k1"></div></div>
+<div class="card"><div class="l" id="l2">EBITDA margin</div><div class="k" id="k2"></div></div></div>
+<h2>Revenue by FY (₹ crore)</h2><div class="card"><div class="cv"><canvas id="c0"></canvas></div></div>
+<div class="ins">Tata Steel is the largest by revenue (₹2,32,140 crore in FY2025-26) but is still below its FY2021-22 level, while JSW Steel grew from ₹1,46,371 crore to ₹1,85,470 crore.</div>
+</div>
+
+<div class="pg" id="p1">
+<div class="grid">
+<div class="card"><h3>Debtor days (days)</h3><div class="cv"><canvas id="c1"></canvas></div></div>
+<div class="card"><h3>Inventory days (days, on sales basis)</h3><div class="cv"><canvas id="c2"></canvas></div></div>
+<div class="card"><h3>Net debt to EBITDA (times; dashed = 3x screen)</h3><div class="cv"><canvas id="c3"></canvas></div></div>
+<div class="card"><h3>Return on equity (%)</h3><div class="cv"><canvas id="c4"></canvas></div></div></div>
+<div class="ins">JSW Steel’s debtor days rose from 15.7 (FY2023-24) to 22.2 (FY2025-26), while Tata Steel’s fell from 10.0 to 7.7.</div>
+</div>
+
+<div class="pg" id="p2">
+<div class="grid">
+<div class="card"><h3>EBITDA margin (%)</h3><div class="cv"><canvas id="c5"></canvas></div></div>
+<div class="card"><h3>Cash conversion (times; dashed = 0.8 screen)</h3><div class="cv"><canvas id="c6"></canvas></div></div>
+<div class="card"><h3>Interest cover (times; dashed = 2x screen)</h3><div class="cv"><canvas id="c7"></canvas></div></div></div>
+<div class="note">CFO to PAT is not shown where PAT is a loss (Tata Steel FY2023-24, PAT ₹(4,437) crore). Where PAT is low, the ratio looks high. Read it together with CFO to EBITDA.</div>
+</div>
+
+<div class="pg" id="p3">
+<h2>Total flags: all years</h2>
+<div class="sc"><table id="mx"></table></div>
+<div class="note">Green = 0 flags | Amber = 1-2 | Red = 3 or more</div>
+<h2 id="th">Flags and evidence for the selected year</h2>
+<div class="sc"><table id="ft"></table></div>
+<div class="ins">All three peers exceed the 10% contingent-liability screen in every year, so the screen alone does not separate them; the level and trend do. Jindal Steel is highest (65.9% of net worth in FY2023-24, 45.6% in FY2025-26), Tata Steel peaked at 28.6% in FY2023-24 and fell to 11.1%, and JSW Steel stays between 10.9% and 12.8%. Only JSW Steel FY2024-25 reaches 3 flags.</div>
+<div class="note"><b>Flags indicate areas for further audit enquiry, not conclusions.</b> Thresholds are analyst-set screening rules: debtor days up more than 15% year on year; CFO to PAT below 0.8 (where PAT is positive); net debt to EBITDA above 3x; interest cover below 2x; contingent liabilities above 10% of net worth; revenue growth 10 percentage points above the peer average with CFO to PAT below 0.8. FY2021-22 has no prior year, so growth-based flags cannot fire.</div>
+</div>
+
+<div class="note">Source: Annual Reports FY2021-22 to FY2025-26 (consolidated, ₹ crore). Key figures tied out to annual reports. Ratios computed in Power BI (DAX); snapshot dated 16 Dec 2026, with contingent liabilities updated from the annual reports. Public data only.</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script>
+const C=["Jindal Steel","JSW Steel","Tata Steel"],COL=["#E87722","#0E8C8C","#1F3A68"],FY=["FY2021-22","FY2022-23","FY2023-24","FY2024-25","FY2025-26"];
+const K=["rev","pat","ebitda","em","roe","dd","inv","nde","ic","cp","ce","ddc","cl","clp","f1","f2","f3","f4","f5","f6","tf"];
+const R=[
+[[51166,5753,15559,.3041,.1615,9,51.9,.63,8.24,2.79,1.03,null,14979,.4205,0,0,0,0,1,0,1],[53212,3174,9942,.1868,.082,6.7,40.4,.84,6.88,2.31,.74,-.259,22148,.5722,0,0,0,0,1,0,1],[50354,5938,10202,.2026,.134,12.1,51.3,1.22,7.88,1.01,.59,.805,29193,.6588,1,0,0,0,1,0,2],[49765,2812,9488,.1907,.0596,10,41.1,1.5,7.23,3.85,1.14,-.172,26440,.5604,0,0,0,0,1,0,1],[53225,3367,9704,.1823,.0662,11.9,55,1.9,6.4,2.14,.74,.186,23199,.4561,1,0,0,0,1,0,2]],
+[[146371,20665,39114,.2672,.3071,18.6,84.3,1.4,7.87,1.27,.67,null,8097,.1203,0,0,0,0,1,0,1],[165960,4144,18470,.1113,.0631,15.7,72.9,3.26,2.68,5.63,1.26,-.156,8418,.1282,0,0,1,0,1,0,2],[175006,8812,28157,.1609,.1135,15.7,78.9,2.69,3.47,1.37,.43,.003,8474,.1091,0,0,0,0,1,0,1],[168824,3504,22725,.1346,.0441,18.2,75.6,3.76,2.7,5.96,.92,.156,8744,.1100,1,0,1,0,1,0,3],[185470,22316,29464,.1589,.223,22.2,64.5,1.98,3.24,1.13,.85,.218,11148,.1114,1,0,0,0,1,0,2]],
+[[243959,40154,63490,.2602,.3509,18.3,73,.94,11.62,1.11,.7,null,21879,.1912,0,0,0,0,1,0,1],[243353,8760,32300,.1327,.085,12.4,81.6,2.21,5.13,2.48,.67,-.324,25437,.2468,0,0,0,0,1,0,1],[229171,-4437,22248,.0971,-.0482,10,78.3,3.52,2.96,null,.91,-.195,26306,.2858,0,0,1,0,1,0,2],[218543,3421,25298,.1158,.0375,8.8,74.5,3.29,3.45,6.76,.91,-.119,10679,.1171,0,0,1,0,1,0,2],[232140,10794,34352,.148,.1056,7.7,74.3,2.4,4.79,3.25,1.02,-.12,11347,.1110,0,0,0,0,1,0,1]]
+].map(a=>a.map(r=>Object.fromEntries(K.map((k,i)=>[k,r[i]]))));
+const $=s=>document.querySelector(s),n=(v,d=0)=>v==null?"n/a":v.toLocaleString("en-IN",{maximumFractionDigits:d,minimumFractionDigits:d});
+let tab=0,fy=4,sel=[0,1,2],ch=[];
+const T=["Overview","Ratio Analysis","Peer Comparison","Audit Red Flags"];
+$("#tabs").innerHTML=T.map((t,i)=>`<button data-t="${i}">${t}</button>`).join("");
+$("#fy").innerHTML=FY.map((f,i)=>`<option value="${i}">${f}</option>`).join("");$("#fy").value=4;
+$("#cCo").innerHTML=C.map((c,i)=>`<button data-c="${i}" class="on" style="border-color:${COL[i]}">${c}</button>`).join("");
+$("#tabs").onclick=e=>{if(e.target.dataset.t!=null){tab=+e.target.dataset.t;render()}};
+$("#fy").onchange=e=>{fy=+e.target.value;render()};
+$("#cCo").onclick=e=>{const d=e.target.dataset.c;if(d==null)return;const c=+d;sel=sel.includes(c)?sel.filter(x=>x!=c):[...sel,c].sort();if(!sel.length)sel=[c];render()};
+const lab={id:"lab",afterDatasetsDraw(c){const x=c.ctx;x.save();x.fillStyle=Chart.defaults.color;x.font="11px sans-serif";x.textAlign="center";c.data.datasets.forEach((d,i)=>{if(d.type==="line")return;c.getDatasetMeta(i).data.forEach((b,j)=>{const v=d.data[j];if(v!=null)x.fillText(v.toFixed(1),b.x,b.y-4)})});x.restore()}};
+function mk(id,cfg){ch.push(new Chart($("#"+id),cfg))}
+const base=(leg)=>({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:leg,position:"bottom"}},scales:{y:{grace:"8%"}}});
+function line(id,key,sc=1,ref){const ds=sel.map(c=>({label:C[c],data:FY.map((_,y)=>{const v=R[c][y][key];return v==null?null:v*sc}),borderColor:COL[c],backgroundColor:COL[c],tension:.25}));
+if(ref)ds.push({label:"Screen",data:FY.map(()=>ref),borderColor:"#999",borderDash:[6,4],pointRadius:0});
+mk(id,{type:"line",data:{labels:FY,datasets:ds},options:base(true)})}
+function render(){
+ch.forEach(c=>c.destroy());ch=[];
+Chart.defaults.color=getComputedStyle(document.documentElement).getPropertyValue("--mut").trim();
+Chart.defaults.borderColor="rgba(31,111,181,.16)";
+document.querySelectorAll("#tabs button").forEach((b,i)=>b.classList.toggle("on",i==tab));
+document.querySelectorAll("#cCo button").forEach(b=>b.classList.toggle("on",sel.includes(+b.dataset.c)));
+for(let i=0;i<4;i++)$("#p"+i).classList.toggle("on",i==tab);
+$("#cFY").style.display=tab==1?"none":"";$("#cCo").style.display=tab<2?"":"none";
+const rv=sel.reduce((s,c)=>s+R[c][fy].rev,0),pt=sel.reduce((s,c)=>s+R[c][fy].pat,0),eb=sel.reduce((s,c)=>s+R[c][fy].ebitda,0);
+if(tab==0){$("#l0").textContent="Revenue, "+FY[fy]+" (₹ crore)";$("#k0").textContent=n(rv);
+$("#l1").textContent="PAT, "+FY[fy]+" (₹ crore)";$("#k1").textContent=n(pt);
+$("#l2").textContent="EBITDA margin, "+FY[fy];$("#k2").textContent=n(eb/rv*100,1)+"%";line("c0","rev")}
+if(tab==1){line("c1","dd");line("c2","inv");line("c3","nde",1,3);line("c4","roe",100)}
+if(tab==2){const o=base(false);
+mk("c5",{type:"bar",plugins:[lab],data:{labels:C,datasets:[{data:C.map((_,c)=>R[c][fy].em*100),backgroundColor:COL}]},options:o});
+mk("c6",{type:"bar",plugins:[lab],data:{labels:C,datasets:[{label:"CFO to PAT",data:C.map((_,c)=>R[c][fy].cp),backgroundColor:"#1F6FB5"},{label:"CFO to EBITDA",data:C.map((_,c)=>R[c][fy].ce),backgroundColor:"#8FBCE6"},{type:"line",label:"Screen",data:C.map(()=>.8),borderColor:"#999",borderDash:[6,4],pointRadius:0}]},options:base(true)});
+mk("c7",{type:"bar",plugins:[lab],data:{labels:C,datasets:[{data:C.map((_,c)=>R[c][fy].ic),backgroundColor:COL},{type:"line",data:C.map(()=>2),borderColor:"#999",borderDash:[6,4],pointRadius:0}]},options:o})}
+if(tab==3){
+$("#mx").innerHTML="<tr><th>Company</th>"+FY.map(f=>`<th>${f}</th>`).join("")+"</tr>"+C.map((c,i)=>`<tr><td>${c}</td>`+FY.map((_,y)=>{const t=R[i][y].tf;return `<td class="c${Math.min(t,3)}">${t}</td>`}).join("")+"</tr>").join("");
+$("#th").textContent="Flags and evidence: "+FY[fy];
+const H=["Debtor days change","CFO to PAT","Net debt / EBITDA","Interest cover","Contingent liab. % NW","Growth without cash","Total flags","Enquiry level"];
+$("#ft").innerHTML="<tr><th>Company</th>"+H.map(h=>`<th>${h}</th>`).join("")+"</tr>"+C.map((c,i)=>{const r=R[i][fy],f=(v,fl)=>`<td class="${fl?"fl":""}">${v}</td>`;
+return `<tr><td>${c}</td>`+f(r.ddc==null?"n/a":n(r.ddc*100,1)+"%",r.f1)+f(r.cp==null?"n/a (loss)":n(r.cp,2),r.f2)+f(n(r.nde,2)+"x",r.f3)+f(n(r.ic,2)+"x",r.f4)+f(n(r.clp*100,1)+"%",r.f5)+f(r.f6?"Flag":"-",r.f6)+`<td>${r.tf}</td><td>${r.tf>=3?"High":r.tf>=1?"Medium":"Low"}</td></tr>`}).join("")}
+}
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",render);
+render();
+</script>
+</body>
+</html>
